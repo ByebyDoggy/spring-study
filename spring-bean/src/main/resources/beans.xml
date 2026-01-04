@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+        xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:context="http://www.springframework.org/schema/context"
+        xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- 启用组件扫描 -->
+    <context:component-scan base-package="org.byebydoggy"/>
+
+    <!-- 示例Bean配置 -->
+    <bean id="exampleAddress" class="org.byebydoggy.pojo.Address">
+        <property name="street" value="Example Street"/>
+    </bean>
+    <bean id="examplePerson" class="org.byebydoggy.pojo.Person">
+        <property name="name" value="Example"/>
+        <property name="age" value="30"/>
+        <property name="address" ref="exampleAddress"/>
+        <property name="phones">
+            <list>
+                <value>1234567890</value>
+                <value>0987654321</value>
+            </list>
+        </property>
+        <property name="emails">
+            <list>
+                <value>example@example.com</value>
+                <value>test@example.com</value>
+            </list>
+        </property>
+    </bean>
+</beans>

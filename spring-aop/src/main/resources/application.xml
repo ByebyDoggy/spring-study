@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+        xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:context="http://www.springframework.org/schema/context"
+        xmlns:aop="http://www.springframework.org/schema/aop"
+        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <!-- 启用组件扫描 -->
+    <context:component-scan base-package="org.byebydoggy"/>
+
+    <!-- 示例Bean配置 -->
+    <bean id="userService" class="org.byebydoggy.springaop.ServiceImpl">
+    </bean>
+    <bean id="beforeInvokeLog" class="org.byebydoggy.springaop.logs.BeforeInvokeLog">
+    </bean>
+    <bean id="afterInvokeLog" class="org.byebydoggy.springaop.logs.AfterInvokeLog">
+    </bean>
+
+        <!-- 配置AOP -->
+    <aop:config>
+        <!-- 定义切入点 -->
+        <aop:pointcut id="serviceMethods" expression="execution(* org.byebydoggy.springaop.Service.*(..))"/>
+
+        <aop:advisor advice-ref="afterInvokeLog" pointcut-ref="serviceMethods"/>
+        <aop:advisor advice-ref="beforeInvokeLog" pointcut-ref="serviceMethods"/>
+    </aop:config>
+</beans>
